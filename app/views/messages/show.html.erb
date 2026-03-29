@@ -1,0 +1,26 @@
+<div class="container mt-4">
+  <div class="card mb-4">
+    <div class="card-body">
+      <h1 class="card-title"><%= @user.username %> とのDM</h1>
+
+      <% @messages.each do |message| %>
+        <div class="card mb-2 <%= message.sender == current_user ? 'border-primary' : 'border-secondary' %>">
+          <div class="card-body">
+            <p class="card-text"><%= message.content %></p>
+            <small class="text-muted"><%= message.sender.username %></small>
+          </div>
+        </div>
+      <% end %>
+
+      <%= form_with url: messages_path, local: true do |form| %>
+        <%= form.hidden_field :receiver_id, value: @user.id %>
+        <div class="mb-3 mt-3">
+          <%= form.text_area :content, placeholder: "メッセージを送る", class: "form-control", rows: 2 %>
+        </div>
+        <%= form.submit "送信", class: "btn btn-primary" %>
+      <% end %>
+
+      <%= link_to "DM一覧に戻る", messages_path, class: "btn btn-secondary mt-2" %>
+    </div>
+  </div>
+</div>

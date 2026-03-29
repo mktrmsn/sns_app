@@ -1,0 +1,61 @@
+<%# app/views/devise/registrations/new.html.erb %>
+
+<div class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
+  <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+
+    <div class="text-center mb-4">
+      <h2 class="fw-semibold fs-4">アカウント作成</h2>
+      <p class="text-muted small">情報を入力してサインアップしてください</p>
+    </div>
+
+    <div class="card border shadow-sm rounded-4 p-4">
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="mb-3">
+          <%= f.label :email, "メールアドレス", class: "form-label small fw-semibold text-secondary" %>
+          <%= f.email_field :email,
+              autofocus: true,
+              autocomplete: "email",
+              class: "form-control",
+              placeholder: "example@email.com" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :username, "ユーザー名", class: "form-label small fw-semibold text-secondary" %>
+          <%= f.text_field :username,
+              class: "form-control",
+              placeholder: "username" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :password, "パスワード", class: "form-label small fw-semibold text-secondary" %>
+          <% if @minimum_password_length %>
+            <small class="text-muted d-block mb-1"><%= @minimum_password_length %>文字以上</small>
+          <% end %>
+          <%= f.password_field :password,
+              autocomplete: "new-password",
+              class: "form-control",
+              placeholder: "••••••••" %>
+        </div>
+
+        <div class="mb-4">
+          <%= f.label :password_confirmation, "パスワード（確認）", class: "form-label small fw-semibold text-secondary" %>
+          <%= f.password_field :password_confirmation,
+              autocomplete: "new-password",
+              class: "form-control",
+              placeholder: "••••••••" %>
+        </div>
+
+        <div class="d-grid">
+          <%= f.submit "サインアップ", class: "btn btn-dark rounded-3 py-2" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="text-center mt-3">
+      <%= render "devise/shared/links" %>
+    </div>
+
+  </div>
+</div>

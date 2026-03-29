@@ -1,0 +1,48 @@
+<div class="container mt-4">
+  <div class="card mb-4">
+    <div class="card-body">
+      <h1 class="card-title">投稿詳細</h1>
+      <p class="card-text"><%= @post.content %></p>
+
+      <div class="mb-3">
+        <% if current_user.likes.exists?(post: @post) %>
+          <% like = current_user.likes.find_by(post: @post) %>
+          <%= link_to "❤️ #{@post.likes.count}", post_like_path(@post, like), data: {turbo_method: :delete}, class: "btn btn-sm btn-danger" %>
+        <% else %>
+          <%= link_to "🤍 #{@post.likes.count}", post_likes_path(@post), data: {turbo_method: :post}, class: "btn btn-sm btn-outline-danger" %>
+        <% end %>
+        <span class="ms-2">💬 <%= @post.comments.count %></span>
+      </div>
+
+      <% if current_user == @post.user %>
+        <%= link_to "編集", edit_post_path(@post), class: "btn btn-outline-primary btn-sm" %>
+        <%= link_to "削除", post_path(@post), data: {turbo_method: :delete}, class: "btn btn-outline-danger btn-sm" %>
+      <% end %>
+
+      <%= link_to "タイムラインに戻る", posts_path, class: "btn btn-secondary btn-sm mt-2" %>
+    </div>
+  </div>
+
+  <h2 class="mb-3">コメント</h2>
+
+  <% if user_signed_in? %>
+    <%= form_with url: post_comments_path(@post), local: true do |form| %>
+      <div class="mb-3">
+        <%= form.text_area :content, placeholder: "コメントを入力", class: "form-control", rows: 2 %>
+      </div>
+      <%= form.submit "コメントする", class: "btn btn-primary mb-4" %>
+    <% end %>
+  <% end %>
+
+  <% @post.comments.each do |comment| %>
+    <div class="card mb-2">
+      <div class="card-body">
+        <p class="card-text"><%= comment.content %></p>
+        <small class="text-muted"><%= comment.user.email %></small>
+        <% if current_user == comment.user %>
+          <%= link_to "削除", post_comment_path(@post, comment), data: {turbo_method: :delete}, class: "btn btn-sm btn-outline-danger ms-2" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

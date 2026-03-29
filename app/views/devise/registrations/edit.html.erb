@@ -1,0 +1,78 @@
+<div class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
+  <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+
+    <div class="text-center mb-4">
+      <h2 class="fw-semibold fs-4">プロフィール編集</h2>
+      <p class="text-muted small">アカウント情報を変更できます</p>
+    </div>
+
+    <div class="card border shadow-sm rounded-4 p-4">
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="mb-3">
+          <%= f.label :email, "メールアドレス", class: "form-label small fw-semibold text-secondary" %>
+          <%= f.email_field :email,
+              autofocus: true,
+              autocomplete: "email",
+              class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :username, "ユーザー名", class: "form-label small fw-semibold text-secondary" %>
+          <%= f.text_field :username,
+              class: "form-control",
+              placeholder: "username" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :password, class: "form-label small fw-semibold text-secondary" do %>
+            新しいパスワード
+            <span class="fw-normal text-muted">（変更する場合のみ）</span>
+          <% end %>
+          <% if @minimum_password_length %>
+            <small class="text-muted d-block mb-1"><%= @minimum_password_length %>文字以上</small>
+          <% end %>
+          <%= f.password_field :password,
+              autocomplete: "new-password",
+              class: "form-control",
+              placeholder: "••••••••" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :password_confirmation, "新しいパスワード（確認）", class: "form-label small fw-semibold text-secondary" %>
+          <%= f.password_field :password_confirmation,
+              autocomplete: "new-password",
+              class: "form-control",
+              placeholder: "••••••••" %>
+        </div>
+
+        <hr class="my-3">
+
+        <div class="mb-4">
+          <%= f.label :current_password, class: "form-label small fw-semibold text-secondary" do %>
+            現在のパスワード
+            <span class="fw-normal text-muted">（変更の確認に必要）</span>
+          <% end %>
+          <%= f.password_field :current_password,
+              autocomplete: "current-password",
+              class: "form-control",
+              placeholder: "••••••••" %>
+        </div>
+
+        <div class="d-grid">
+          <%= f.submit "変更を保存する", class: "btn btn-dark rounded-3 py-2" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="text-center mt-3">
+      <%= button_to "アカウントを削除する",
+          registration_path(resource_name),
+          method: :delete,
+          data: { confirm: "本当に削除しますか？この操作は取り消せません。" },
+          class: "btn btn-link text-muted small text-decoration-none" %>
+    </div>
+
+  </div>
+</div>
